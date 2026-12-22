@@ -322,6 +322,80 @@
       background: #fff0f3;
     }
 
+    /* CUSTOM CODED VIDEO CARD */
+    .coded-video-card {
+      background: #1b0b14;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(128, 15, 47, 0.28);
+      border: 2px solid #c77dff;
+      position: relative;
+      text-align: left;
+    }
+
+    .code-badge {
+      display: inline-block;
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: #e0aaff;
+      background: rgba(199, 125, 255, 0.16);
+      border: 1px solid rgba(199, 125, 255, 0.4);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .video-glow-wrap {
+      width: 100%;
+      height: 340px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2b0918, #4a154b);
+      border: 2px solid rgba(255, 77, 109, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-glow-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .video-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #ffd6e0;
+      padding: 20px;
+      font-size: 0.85rem;
+    }
+
+    .typewriter-line {
+      margin-top: 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #ffb3c6;
+      line-height: 1.45;
+      min-height: 36px;
+    }
+
+    .cursor {
+      color: #ffd166;
+      font-weight: bold;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
     /* Polaroid Photo Gallery */
     .polaroid {
       background: #fff;
@@ -608,9 +682,24 @@
       <button class="btn-primary" onclick="goToScreen(3)">Aage Dekho, Hathi ➡️</button>
     </div>
 
-    <!-- SCREEN 3: PHOTOS & SPECIAL PROMISES -->
+    <!-- SCREEN 3: CODED VIDEO + PHOTOS & PROMISES -->
     <div class="screen" id="screen3">
-      <h1 class="title-script">Hamari Yaadein 📸</h1>
+      <h1 class="title-script">Meri Favorite Hasi 💜</h1>
+
+      <!-- CUSTOM CODED VIDEO CARD -->
+      <div class="coded-video-card">
+        <div class="code-badge">&lt;/&gt; coded_for_haifa.love</div>
+        <div class="video-glow-wrap">
+          <video id="haifaVideo" src="video.mp4" autoplay loop muted playsinline onerror="handleVideoError(this)" onclick="this.paused ? this.play() : null"></video>
+          <div class="video-fallback" id="videoFallback">
+            <span style="font-size: 36px; margin-bottom: 6px;">🎥💜</span>
+            <span>Haifa ki pyari smile ❤️</span>
+          </div>
+        </div>
+        <div class="typewriter-line">
+          <span id="typewriterText"></span><span class="cursor">|</span>
+        </div>
+      </div>
 
       <div class="polaroid">
         <div class="photo-frame">
@@ -791,7 +880,7 @@
       }
     }
 
-    // ====== 3. SECRET PIN LOCK (1508 = 15 August Same Birthday) ======
+    // ====== 3. SECRET PIN LOCK ======
     const SECRET_PIN = "1508";
     let pinBuffer = "";
     const dots = document.querySelectorAll('.pin-dot');
@@ -837,11 +926,39 @@
       updateDots();
     }
 
-    // ====== 4. SCREEN NAVIGATION ======
+    // ====== 4. SCREEN NAVIGATION + TYPEWRITER + VIDEO PLAY ======
+    let typeStarted = false;
+    function startTypewriter() {
+      if (typeStarted) return;
+      typeStarted = true;
+      const msg = "Output: Tumhari ye hasi meri poori duniya hai ❤️";
+      const target = document.getElementById('typewriterText');
+      let idx = 0;
+      function typeNext() {
+        if (idx < msg.length) {
+          target.textContent += msg.charAt(idx);
+          idx++;
+          setTimeout(typeNext, 55);
+        }
+      }
+      typeNext();
+    }
+
+    function handleVideoError(vid) {
+      vid.style.display = 'none';
+      document.getElementById('videoFallback').style.display = 'flex';
+    }
+
     function goToScreen(num) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen' + num).classList.add('active');
       document.querySelector('.app-card').scrollTop = 0;
+
+      if (num === 3) {
+        startTypewriter();
+        const vid = document.getElementById('haifaVideo');
+        if (vid && vid.play) vid.play().catch(() => {});
+      }
     }
 
     // ====== 5. PHOTO GALLERY (Exact GitHub Filenames) ======
