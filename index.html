@@ -726,7 +726,7 @@
         </div>
         <div class="video-glow-wrap" id="videoGlowWrap" onclick="ensureVideoPlay()">
           <canvas id="dotCanvas"></canvas>
-          <video id="haifaVideo" src="video.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video id="haifaVideo" src="Snapchat-1278860095.mp4" autoplay loop muted playsinline preload="auto"></video>
         </div>
         <div class="typewriter-line">
           <span id="typewriterText"></span><span class="cursor">|</span>
@@ -961,8 +961,8 @@
     const haifaVideo = document.getElementById('haifaVideo');
 
     const STEP = 6;
-    const COLS = 56; // 56 * 6 = 336
-    const ROWS = 58; // 58 * 6 = 348
+    const COLS = 56;
+    const ROWS = 58;
     dotCanvas.width = COLS * STEP;
     dotCanvas.height = ROWS * STEP;
 
@@ -979,6 +979,12 @@
         haifaVideo.play().catch(() => {});
       }
     }
+
+    haifaVideo.addEventListener('loadeddata', () => {
+      if (document.getElementById('screen3').classList.contains('active')) {
+        ensureVideoPlay();
+      }
+    });
 
     function toggleVideoMode() {
       const wrap = document.getElementById('videoGlowWrap');
