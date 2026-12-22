@@ -57,6 +57,27 @@
       100% { transform: translateY(-110dvh) rotate(360deg); opacity: 0; }
     }
 
+    /* Magic Touch Sparkle Trail */
+    .touch-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 16px;
+      user-select: none;
+      animation: sparkleBurst 0.75s ease-out forwards;
+    }
+
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(160deg);
+      }
+    }
+
     /* Main Card */
     .app-card {
       background: var(--card-bg);
@@ -217,7 +238,7 @@
       border: 1.5px solid rgba(212, 175, 55, 0.5);
       border-radius: 18px;
       padding: 16px 14px;
-      margin: 12px 0 18px;
+      margin: 12px 0 16px;
       box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.08);
     }
 
@@ -234,6 +255,45 @@
       color: var(--gold);
       font-size: 1rem;
       margin: 4px 0;
+    }
+
+    /* MAGIC HEARTBEAT SCANNER (Screen 2) */
+    .heartbeat-card {
+      background: linear-gradient(135deg, #3a0719, #6b0f2d);
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .heartbeat-card.beating {
+      box-shadow: 0 0 24px rgba(255, 77, 109, 0.7);
+      transform: scale(1.02);
+    }
+
+    .magic-heart-btn {
+      font-size: 38px;
+      display: inline-block;
+      animation: pulse 1.3s infinite;
+    }
+
+    .heartbeat-card.beating .magic-heart-btn {
+      animation: fastBeat 0.45s infinite;
+    }
+
+    @keyframes fastBeat {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.28); }
+    }
+
+    .heartbeat-text {
+      font-size: 0.82rem;
+      color: #ffd6e0;
+      margin-top: 4px;
     }
 
     /* Screen 1: PIN Lock */
@@ -384,7 +444,6 @@
       display: block;
     }
 
-    /* Hidden background video feeding frames to Dot-Matrix Canvas */
     #haifaVideo {
       position: absolute;
       width: 1px;
@@ -395,7 +454,6 @@
       object-position: center 22%;
     }
 
-    /* When toggled to Normal Video mode */
     .video-glow-wrap.normal-mode #dotCanvas {
       display: none;
     }
@@ -523,6 +581,51 @@
       color: var(--primary);
       display: block;
       margin-bottom: 2px;
+    }
+
+    /* MAGIC SCRATCH CARD (Screen 4) */
+    .scratch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      height: 88px;
+      margin: 10px auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fff0f5, #ffe0eb);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 8px;
+    }
+
+    .scratch-secret small {
+      font-weight: 500;
+      font-size: 0.76rem;
+      color: #7a2845;
+      margin-top: 2px;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      transition: opacity 0.5s ease;
     }
 
     /* Buttons */
@@ -686,7 +789,7 @@
       </div>
     </div>
 
-    <!-- SCREEN 2: URDU SHAYARI & DIL KI BAAT -->
+    <!-- SCREEN 2: URDU SHAYARI & MAGIC HEARTBEAT -->
     <div class="screen" id="screen2">
       <div style="font-size: 38px; margin-bottom: 6px;">🌹</div>
       <h1 class="title-script">Meri Pyari Haifa...</h1>
@@ -711,6 +814,14 @@
         </p>
       </div>
 
+      <!-- MAGIC HEARTBEAT CARD -->
+      <div class="heartbeat-card" id="heartbeatCard" onclick="feelHeartbeat()">
+        <div class="magic-heart-btn">🫀</div>
+        <div class="heartbeat-text" id="heartbeatText">
+          ✨ <strong>Magic:</strong> Is dil pe tap karo aur mere dil ki dhadkan feel karo 💓
+        </div>
+      </div>
+
       <button class="btn-primary" onclick="goToScreen(3)">Aage Dekho, Hathi ➡️</button>
     </div>
 
@@ -718,7 +829,6 @@
     <div class="screen" id="screen3">
       <h1 class="title-script">Meri Favorite Hasi ✨</h1>
 
-      <!-- GOLDEN DOT-MATRIX CODED VIDEO CARD -->
       <div class="coded-video-card">
         <div class="coded-top-bar">
           <div class="code-badge">&lt;/&gt; haifa_matrix.exe</div>
@@ -767,12 +877,21 @@
       <button class="btn-primary" onclick="goToScreen(4)">Ek Aakhri Sawal... 💍</button>
     </div>
 
-    <!-- SCREEN 4: SHADI KA PROPOSAL (WITH LALACH BRIBES!) -->
+    <!-- SCREEN 4: SHADI KA PROPOSAL + MAGIC SCRATCH CARD -->
     <div class="screen" id="screen4">
-      <div style="font-size: 52px; margin-bottom: 8px; animation: pulse 1.6s infinite;">💍</div>
+      <div style="font-size: 50px; margin-bottom: 6px; animation: pulse 1.6s infinite;">💍</div>
       <h1 class="title-script">Haifa Zareen...</h1>
 
-      <div class="urdu-box" style="margin: 12px 0 16px; padding: 14px;">
+      <!-- GOLDEN MAGIC SCRATCH CARD -->
+      <div class="scratch-wrap" id="scratchWrap">
+        <div class="scratch-secret">
+          👑 Haifa Farhan Jawed 💍
+          <small>Made For Each Other Forever ❤️</small>
+        </div>
+        <canvas id="scratchCanvas" width="300" height="88"></canvas>
+      </div>
+
+      <div class="urdu-box" style="margin: 10px 0 14px; padding: 14px;">
         <p class="urdu">
           ہاتھ تھام کر عمر بھر کا ساتھ نبھانا ہے<br>
           تمہیں اپنی دنیا، اپنا گھر بنانا ہے
@@ -794,7 +913,7 @@
       </div>
     </div>
 
-    <!-- SCREEN 5: CELEBRATION & LOVE LETTER -->
+    <!-- SCREEN 5: CELEBRATION & SKY FIREWORKS -->
     <div class="screen" id="screen5">
       <div style="font-size: 52px; margin-bottom: 6px;">🥳💖🌹</div>
       <h1 class="title-script">Alhamdulillah! She Said Yes!</h1>
@@ -813,7 +932,7 @@
         <div class="signature">— Tumhara Hamesha, Farhan Jawed ❤️</div>
       </div>
 
-      <button class="btn-primary" onclick="startConfetti()">Celebrate Again 🎉</button>
+      <button class="btn-primary" onclick="launchFireworkBurst()">Aur Aatishbaazi Chalao 🎆</button>
     </div>
 
   </div>
@@ -836,7 +955,57 @@
       bgParticles.appendChild(el);
     }
 
-    // ====== 2. YOUTUBE PLAYER ======
+    // ====== 2. MAGIC TOUCH SPARKLE TRAIL (Everywhere on Screen) ======
+    const magicIcons = ['✨', '💖', '💛', '⭐', '🌸'];
+    let lastSparkleTime = 0;
+
+    function spawnSparkle(x, y, count = 1) {
+      for (let i = 0; i < count; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'touch-sparkle';
+        sp.innerText = magicIcons[Math.floor(Math.random() * magicIcons.length)];
+        sp.style.left = x + 'px';
+        sp.style.top = y + 'px';
+        sp.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+        sp.style.setProperty('--dy', (Math.random() * -55 - 15) + 'px');
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 750);
+      }
+    }
+
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) spawnSparkle(e.touches[0].clientX, e.touches[0].clientY, 3);
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      const now = Date.now();
+      if (now - lastSparkleTime > 55 && e.touches[0]) {
+        lastSparkleTime = now;
+        spawnSparkle(e.touches[0].clientX, e.touches[0].clientY, 1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      spawnSparkle(e.clientX, e.clientY, 3);
+    });
+
+    // ====== 3. MAGIC HEARTBEAT VIBRATION ======
+    function feelHeartbeat() {
+      const card = document.getElementById('heartbeatCard');
+      const txt = document.getElementById('heartbeatText');
+      card.classList.add('beating');
+      txt.innerHTML = '💓 <strong>Dhak-Dhak... Dhak-Dhak...</strong><br>Suno, mera dil sirf "Haifa Zareen" bol raha hai! ❤️';
+
+      if (navigator.vibrate) {
+        navigator.vibrate([100, 90, 140, 320, 100, 90, 140, 320, 100, 90, 140]);
+      }
+
+      setTimeout(() => {
+        card.classList.remove('beating');
+      }, 2200);
+    }
+
+    // ====== 4. YOUTUBE PLAYER ======
     let ytPlayer = null;
     let ytReady = false;
     let fallbackUsed = false;
@@ -909,7 +1078,7 @@
       }
     }
 
-    // ====== 3. SECRET PIN LOCK ======
+    // ====== 5. SECRET PIN LOCK ======
     const SECRET_PIN = "1508";
     let pinBuffer = "";
     const dots = document.querySelectorAll('.pin-dot');
@@ -930,9 +1099,11 @@
 
       if (pinBuffer.length === 4) {
         if (pinBuffer === SECRET_PIN) {
+          if (navigator.vibrate) navigator.vibrate(60);
           startSong();
           setTimeout(() => goToScreen(2), 250);
         } else {
+          if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
           pinDotsWrap.classList.add('shake');
           pinError.innerText = "Oho! Galat date Hathi 😜 Dobara socho!";
           setTimeout(() => {
@@ -955,7 +1126,7 @@
       updateDots();
     }
 
-    // ====== 4. GOLDEN DOT-MATRIX VIDEO ENGINE ======
+    // ====== 6. GOLDEN DOT-MATRIX VIDEO ENGINE ======
     const dotCanvas = document.getElementById('dotCanvas');
     const dotCtx = dotCanvas.getContext('2d');
     const haifaVideo = document.getElementById('haifaVideo');
@@ -1037,7 +1208,6 @@
             }
           }
         } else {
-          // Fallback: Pulsing Golden LED Heart until video loads
           const pulseScale = 1 + Math.sin(time * 0.004) * 0.08;
           for (let y = 0; y < ROWS; y++) {
             for (let x = 0; x < COLS; x++) {
@@ -1062,7 +1232,74 @@
       requestAnimationFrame(renderDotMatrix);
     }
 
-    // ====== 5. SCREEN NAVIGATION & TYPEWRITER ======
+    // ====== 7. MAGIC SCRATCH CARD (Screen 4) ======
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const scratchCtx = scratchCanvas.getContext('2d');
+    let scratchInitDone = false;
+    let isScratching = false;
+    let scratchMoves = 0;
+    let scratchRevealed = false;
+
+    function initScratchCard() {
+      if (scratchInitDone) return;
+      scratchInitDone = true;
+
+      const grad = scratchCtx.createLinearGradient(0, 0, 300, 88);
+      grad.addColorStop(0, '#d4af37');
+      grad.addColorStop(0.5, '#ffe58f');
+      grad.addColorStop(1, '#c9971c');
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, 300, 88);
+
+      scratchCtx.fillStyle = '#4a1b04';
+      scratchCtx.font = 'bold 15px Poppins, sans-serif';
+      scratchCtx.textAlign = 'center';
+      scratchCtx.fillText('🪄 Ungli se yahan ghis ke dekho ✨', 150, 49);
+    }
+
+    function getScratchPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (scratchCanvas.width / rect.width),
+        y: (cy - rect.top) * (scratchCanvas.height / rect.height)
+      };
+    }
+
+    function scratchAt(e) {
+      if (scratchRevealed) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getScratchPos(e);
+      scratchCtx.globalCompositeOperation = 'destination-out';
+      scratchCtx.beginPath();
+      scratchCtx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+      scratchCtx.fill();
+
+      scratchMoves++;
+      if (scratchMoves % 8 === 0) {
+        const pixels = scratchCtx.getImageData(0, 0, 300, 88).data;
+        let cleared = 0;
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] === 0) cleared++;
+        }
+        if (cleared / (pixels.length / 16) > 0.42) {
+          scratchRevealed = true;
+          scratchCanvas.style.opacity = '0';
+          scratchCanvas.style.pointerEvents = 'none';
+          if (navigator.vibrate) navigator.vibrate([50, 40, 80]);
+        }
+      }
+    }
+
+    scratchCanvas.addEventListener('touchstart', (e) => { isScratching = true; scratchAt(e); }, { passive: false });
+    scratchCanvas.addEventListener('touchmove', (e) => { if (isScratching) scratchAt(e); }, { passive: false });
+    scratchCanvas.addEventListener('touchend', () => { isScratching = false; });
+    scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e); });
+    scratchCanvas.addEventListener('mousemove', (e) => { if (isScratching) scratchAt(e); });
+    window.addEventListener('mouseup', () => { isScratching = false; });
+
+    // ====== 8. SCREEN NAVIGATION & TYPEWRITER ======
     let typeStarted = false;
     function startTypewriter() {
       if (typeStarted) return;
@@ -1095,9 +1332,13 @@
       } else {
         matrixRunning = false;
       }
+
+      if (num === 4) {
+        initScratchCard();
+      }
     }
 
-    // ====== 6. PHOTO GALLERY ======
+    // ====== 9. PHOTO GALLERY ======
     const photos = [
       { src: "IMG-20261207-WA0037.jpg", caption: "Meri pyari Haifa — nazar na lage ❤️" },
       { src: "IMG-20261207-WA0061.jpg", caption: "Meri Hathi — MashAllah sabse khoobsurat 🐘💖" },
@@ -1130,7 +1371,7 @@
       renderPhoto();
     }
 
-    // ====== 7. GUSSA BUTTON -> LALACH & MANANA LOGIC ======
+    // ====== 10. GUSSA BUTTON -> LALACH & MANANA LOGIC ======
     const noBtn = document.getElementById('noBtn');
     const yesBtn = document.getElementById('yesBtn');
     const lalachBox = document.getElementById('lalachBox');
@@ -1188,55 +1429,110 @@
       }
     });
 
-    // ====== 8. PROPOSAL ACCEPT + CONFETTI ======
-    function acceptProposal() {
-      goToScreen(5);
-      startConfetti();
-    }
+    // ====== 11. PROPOSAL ACCEPT + SKY FIREWORKS & CONFETTI ======
+    const fwCanvas = document.getElementById('confetti');
+    const fwCtx = fwCanvas.getContext('2d');
+    const confettiPieces = [];
+    const sparks = [];
+    let celebrationRunning = false;
 
-    let confettiRunning = false;
-    function startConfetti() {
-      const canvas = document.getElementById('confetti');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function launchFireworkBurst() {
+      const cx = Math.random() * fwCanvas.width * 0.7 + fwCanvas.width * 0.15;
+      const cy = Math.random() * fwCanvas.height * 0.45 + fwCanvas.height * 0.1;
+      const palette = ['#ffd166', '#ff4d6d', '#c77dff', '#ffffff', '#ff9a9e'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
 
-      const pieces = [];
-      const colors = ['#ff4d6d', '#ffd166', '#ffffff', '#ff8fa3', '#d4af37', '#c9184a'];
-      for (let i = 0; i < 160; i++) {
-        pieces.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height - canvas.height,
-          w: Math.random() * 9 + 5,
-          h: Math.random() * 6 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          vy: Math.random() * 4 + 2.5,
-          vx: Math.random() * 2 - 1,
-          rot: Math.random() * 360,
-          vr: Math.random() * 6 - 3
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42;
+        const speed = Math.random() * 4.5 + 1.8;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: color,
+          size: Math.random() * 2.5 + 1.8
         });
       }
+    }
 
-      if (confettiRunning) return;
-      confettiRunning = true;
+    function acceptProposal() {
+      if (navigator.vibrate) {
+        navigator.vibrate([120, 80, 120, 220, 150, 80, 150]);
+      }
+      goToScreen(5);
+      startCelebration();
+    }
 
+    function startCelebration() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+
+      if (confettiPieces.length === 0) {
+        const colors = ['#ff4d6d', '#ffd166', '#ffffff', '#ff8fa3', '#d4af37', '#c9184a'];
+        for (let i = 0; i < 120; i++) {
+          confettiPieces.push({
+            x: Math.random() * fwCanvas.width,
+            y: Math.random() * fwCanvas.height - fwCanvas.height,
+            w: Math.random() * 9 + 5,
+            h: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vy: Math.random() * 3.5 + 2,
+            vx: Math.random() * 2 - 1,
+            rot: Math.random() * 360,
+            vr: Math.random() * 6 - 3
+          });
+        }
+      }
+
+      launchFireworkBurst();
+      setTimeout(launchFireworkBurst, 450);
+
+      if (celebrationRunning) return;
+      celebrationRunning = true;
+
+      let frameTick = 0;
       function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+        confettiPieces.forEach(p => {
           p.y += p.vy;
           p.x += p.vx;
           p.rot += p.vr;
-          if (p.y > canvas.height) {
+          if (p.y > fwCanvas.height) {
             p.y = -15;
-            p.x = Math.random() * canvas.width;
+            p.x = Math.random() * fwCanvas.width;
           }
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot * Math.PI / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
+          fwCtx.save();
+          fwCtx.translate(p.x, p.y);
+          fwCtx.rotate(p.rot * Math.PI / 180);
+          fwCtx.fillStyle = p.color;
+          fwCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          fwCtx.restore();
         });
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.06;
+          s.life -= 0.018;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          fwCtx.globalAlpha = s.life;
+          fwCtx.fillStyle = s.color;
+          fwCtx.beginPath();
+          fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          fwCtx.fill();
+        }
+        fwCtx.globalAlpha = 1;
+
+        frameTick++;
+        if (frameTick % 75 === 0) launchFireworkBurst();
+
         requestAnimationFrame(loop);
       }
       loop();
