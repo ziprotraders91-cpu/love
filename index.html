@@ -30,7 +30,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
       overflow-x: hidden;
       color: var(--text-dark);
       touch-action: manipulation;
@@ -57,69 +57,18 @@
       100% { transform: translateY(-110dvh) rotate(360deg); opacity: 0; }
     }
 
-    /* Music Floating Pill */
-    .music-pill {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      padding: 7px 14px;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      z-index: 60;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-    }
-
-    .music-pill.visible {
-      display: flex;
-    }
-
-    .music-bars {
-      display: inline-flex;
-      gap: 2px;
-      height: 12px;
-      align-items: flex-end;
-    }
-
-    .music-bars span {
-      width: 3px;
-      background: #ffd166;
-      border-radius: 2px;
-      animation: equalize 0.8s infinite ease-in-out alternate;
-    }
-
-    .music-bars span:nth-child(2) { animation-delay: 0.2s; }
-    .music-bars span:nth-child(3) { animation-delay: 0.4s; }
-
-    .music-pill.paused .music-bars span {
-      animation: none;
-      height: 4px !important;
-    }
-
-    @keyframes equalize {
-      0% { height: 3px; }
-      100% { height: 12px; }
-    }
-
     /* Main Card */
     .app-card {
       background: var(--card-bg);
       border-radius: 28px;
       width: 100%;
       max-width: 420px;
-      padding: 28px 22px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(212, 175, 55, 0.45);
       position: relative;
       z-index: 10;
-      max-height: 92dvh;
+      max-height: 94dvh;
       overflow-y: auto;
     }
 
@@ -129,6 +78,108 @@
     .app-card::-webkit-scrollbar-thumb {
       background: rgba(164, 19, 60, 0.3);
       border-radius: 10px;
+    }
+
+    /* Persistent YouTube Music Player */
+    .yt-container {
+      display: none;
+      margin-bottom: 16px;
+      background: #fff0f3;
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(164, 19, 60, 0.12);
+    }
+
+    .yt-container.visible {
+      display: block;
+    }
+
+    .yt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .yt-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .music-bars {
+      display: inline-flex;
+      gap: 2px;
+      height: 12px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .music-bars span {
+      width: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: equalize 0.7s infinite ease-in-out alternate;
+    }
+
+    .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    .yt-bar.paused .music-bars span {
+      animation: none;
+      height: 4px !important;
+    }
+
+    @keyframes equalize {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    .yt-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .yt-mini-btn {
+      background: #ffe0e9;
+      color: var(--primary);
+      border: 1px solid rgba(164, 19, 60, 0.2);
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .yt-frame-wrap {
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 175px;
+      background: #000;
+      transition: height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+    }
+
+    .yt-frame-wrap.minimized {
+      height: 1px;
+      opacity: 0.01;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .yt-hint {
+      font-size: 0.7rem;
+      color: #804859;
+      margin-top: 5px;
     }
 
     .screen {
@@ -147,7 +198,7 @@
 
     .title-script {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       color: var(--primary);
       line-height: 1.2;
       margin-bottom: 8px;
@@ -157,7 +208,7 @@
       font-size: 0.92rem;
       color: #5c2a3a;
       line-height: 1.55;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     /* Urdu Nastaliq Styling */
@@ -165,15 +216,15 @@
       background: linear-gradient(145deg, #fff0f3, #ffe5ec);
       border: 1.5px solid rgba(212, 175, 55, 0.5);
       border-radius: 18px;
-      padding: 18px 14px;
-      margin: 14px 0 20px;
+      padding: 16px 14px;
+      margin: 12px 0 18px;
       box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.08);
     }
 
     .urdu {
       font-family: 'Noto Nastaliq Urdu', serif;
       direction: rtl;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 2.35;
       color: #4a0e22;
       font-weight: 400;
@@ -274,7 +325,7 @@
     /* Polaroid Photo Gallery */
     .polaroid {
       background: #fff;
-      padding: 12px 12px 18px;
+      padding: 12px 12px 16px;
       border-radius: 14px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.12);
       border: 1px solid #f2dce2;
@@ -284,7 +335,7 @@
 
     .photo-frame {
       width: 100%;
-      height: 320px;
+      height: 310px;
       border-radius: 10px;
       overflow: hidden;
       background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
@@ -314,7 +365,7 @@
     .photo-caption {
       margin-top: 12px;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       color: var(--primary);
     }
 
@@ -449,20 +500,28 @@
 </head>
 <body>
 
-  <!-- Background Audio: Put song.mp3 in same folder -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="song.mp3" type="audio/mpeg" />
-  </audio>
-
-  <div class="music-pill" id="musicPill" onclick="toggleMusic()">
-    <div class="music-bars"><span></span><span></span><span></span></div>
-    <span id="musicText">Tum Dil Ki Dhadkan Mein...</span>
-  </div>
-
   <div class="bg-particles" id="bgParticles"></div>
   <canvas id="confetti"></canvas>
 
   <div class="app-card">
+
+    <!-- PERSISTENT YOUTUBE MUSIC PLAYER (Plays across all screens) -->
+    <div class="yt-container" id="ytContainer">
+      <div class="yt-bar paused" id="ytBar">
+        <div class="yt-title-wrap">
+          <div class="music-bars"><span></span><span></span><span></span></div>
+          <span>Jaan Ban Gaye ❤️</span>
+        </div>
+        <div class="yt-actions">
+          <button class="yt-mini-btn" id="ytToggleBtn" onclick="toggleYtMusic()">▶️ Play</button>
+          <button class="yt-mini-btn" id="ytHideBtn" onclick="toggleYtView()">Hide</button>
+        </div>
+      </div>
+      <div class="yt-frame-wrap" id="ytFrameWrap">
+        <div id="ytPlayerBox"></div>
+      </div>
+      <div class="yt-hint" id="ytHint">Agar gaana na baje toh ▶️ Play dabao, phir neeche padho 🎵</div>
+    </div>
 
     <!-- SCREEN 1: SECRET BIRTHDAY LOCK -->
     <div class="screen active" id="screen1">
@@ -500,7 +559,7 @@
 
     <!-- SCREEN 2: URDU SHAYARI & DIL KI BAAT -->
     <div class="screen" id="screen2">
-      <div style="font-size: 40px; margin-bottom: 6px;">🌹</div>
+      <div style="font-size: 38px; margin-bottom: 6px;">🌹</div>
       <h1 class="title-script">Meri Pyari Haifa...</h1>
       <p class="subtitle">
         Mujhe pata hai abhi tum mujhse thoda gussa ho... par pehle mera ye paigham padh lo 💌
@@ -566,7 +625,7 @@
 
     <!-- SCREEN 4: SHADI KA PROPOSAL -->
     <div class="screen" id="screen4">
-      <div style="font-size: 54px; margin-bottom: 8px; animation: pulse 1.6s infinite;">💍</div>
+      <div style="font-size: 52px; margin-bottom: 8px; animation: pulse 1.6s infinite;">💍</div>
       <h1 class="title-script">Haifa Zareen...</h1>
 
       <div class="urdu-box" style="margin: 12px 0 16px; padding: 14px;">
@@ -591,7 +650,7 @@
 
     <!-- SCREEN 5: CELEBRATION & LOVE LETTER -->
     <div class="screen" id="screen5">
-      <div style="font-size: 54px; margin-bottom: 6px;">🥳💖🌹</div>
+      <div style="font-size: 52px; margin-bottom: 6px;">🥳💖🌹</div>
       <h1 class="title-script">Alhamdulillah! She Said Yes!</h1>
 
       <div class="urdu-box" style="margin: 12px 0; padding: 14px;">
@@ -613,6 +672,9 @@
 
   </div>
 
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <script>
     // ====== 1. FLOATING PARTICLES ======
     const bgParticles = document.getElementById('bgParticles');
@@ -628,7 +690,82 @@
       bgParticles.appendChild(el);
     }
 
-    // ====== 2. SECRET PIN LOCK (1508 = 15 August Same Birthday) ======
+    // ====== 2. YOUTUBE PLAYER (Jaan Ban Gaye - Khuda Haafiz) ======
+    let ytPlayer = null;
+    let ytReady = false;
+    let fallbackUsed = false;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('ytPlayerBox', {
+        height: '175',
+        width: '100%',
+        videoId: 'a6cJAFFQn_I',
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          loop: 1,
+          playlist: 'a6cJAFFQn_I'
+        },
+        events: {
+          onReady: function() {
+            ytReady = true;
+          },
+          onStateChange: function(e) {
+            const btn = document.getElementById('ytToggleBtn');
+            const bar = document.getElementById('ytBar');
+            const hint = document.getElementById('ytHint');
+            if (e.data === YT.PlayerState.PLAYING) {
+              bar.classList.remove('paused');
+              btn.innerText = '⏸ Pause';
+              hint.innerText = 'Ab "Hide" daba ke aaram se neeche padho 🎶';
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              bar.classList.add('paused');
+              btn.innerText = '▶️ Play';
+            }
+          },
+          onError: function() {
+            if (!fallbackUsed && ytPlayer && ytPlayer.loadVideoById) {
+              fallbackUsed = true;
+              ytPlayer.loadVideoById('8-DH0swAE20');
+            }
+          }
+        }
+      });
+    }
+
+    function startSong() {
+      document.getElementById('ytContainer').classList.add('visible');
+      if (ytReady && ytPlayer && ytPlayer.playVideo) {
+        ytPlayer.playVideo();
+      }
+    }
+
+    function toggleYtMusic() {
+      if (!ytReady || !ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    }
+
+    function toggleYtView() {
+      const wrap = document.getElementById('ytFrameWrap');
+      const btn = document.getElementById('ytHideBtn');
+      const hint = document.getElementById('ytHint');
+      wrap.classList.toggle('minimized');
+      if (wrap.classList.contains('minimized')) {
+        btn.innerText = 'Show';
+        hint.style.display = 'none';
+      } else {
+        btn.innerText = 'Hide';
+        hint.style.display = 'block';
+      }
+    }
+
+    // ====== 3. SECRET PIN LOCK (1508 = 15 August Same Birthday) ======
     const SECRET_PIN = "1508";
     let pinBuffer = "";
     const dots = document.querySelectorAll('.pin-dot');
@@ -649,7 +786,7 @@
 
       if (pinBuffer.length === 4) {
         if (pinBuffer === SECRET_PIN) {
-          playMusic();
+          startSong();
           setTimeout(() => goToScreen(2), 250);
         } else {
           pinDotsWrap.classList.add('shake');
@@ -672,35 +809,6 @@
       pinBuffer = "";
       pinError.innerText = "";
       updateDots();
-    }
-
-    // ====== 3. MUSIC PLAYER ======
-    const bgMusic = document.getElementById('bgMusic');
-    const musicPill = document.getElementById('musicPill');
-    let isPlaying = false;
-
-    function playMusic() {
-      musicPill.classList.add('visible');
-      bgMusic.play().then(() => {
-        isPlaying = true;
-        musicPill.classList.remove('paused');
-      }).catch(() => {
-        isPlaying = false;
-        musicPill.classList.add('paused');
-      });
-    }
-
-    function toggleMusic() {
-      if (isPlaying) {
-        bgMusic.pause();
-        isPlaying = false;
-        musicPill.classList.add('paused');
-      } else {
-        bgMusic.play().then(() => {
-          isPlaying = true;
-          musicPill.classList.remove('paused');
-        }).catch(() => {});
-      }
     }
 
     // ====== 4. SCREEN NAVIGATION ======
