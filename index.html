@@ -424,13 +424,13 @@
       background: linear-gradient(135deg, #c9184a, #ff4d6d);
       color: #fff;
       border: none;
-      padding: 13px 28px;
+      padding: 13px 24px;
       border-radius: 50px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(201, 24, 74, 0.35);
-      transition: transform 0.2s;
+      transition: all 0.25s ease;
       font-family: 'Poppins', sans-serif;
       width: 100%;
     }
@@ -439,19 +439,37 @@
       transform: scale(0.97);
     }
 
+    /* Lalach Bribe Dialogue Box */
+    .lalach-box {
+      display: none;
+      background: linear-gradient(135deg, #fff0f3, #ffe3ec);
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #7a092e;
+      line-height: 1.55;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
     .proposal-btns {
       display: flex;
       flex-direction: column;
       gap: 12px;
       align-items: center;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     #yesBtn {
       background: linear-gradient(135deg, #b5179e, #ff4d6d);
       border: 2px solid var(--gold);
-      z-index: 25;
-      transition: transform 0.25s ease;
     }
 
     #noBtn {
@@ -463,8 +481,13 @@
       font-size: 0.92rem;
       font-weight: 500;
       cursor: pointer;
-      z-index: 40;
       font-family: 'Poppins', sans-serif;
+      transition: all 0.25s ease;
+      width: 85%;
+    }
+
+    #noBtn:active {
+      transform: scale(0.96);
     }
 
     /* Final Letter */
@@ -505,7 +528,7 @@
 
   <div class="app-card">
 
-    <!-- PERSISTENT YOUTUBE MUSIC PLAYER (Plays across all screens) -->
+    <!-- PERSISTENT YOUTUBE MUSIC PLAYER -->
     <div class="yt-container" id="ytContainer">
       <div class="yt-bar paused" id="ytBar">
         <div class="yt-title-wrap">
@@ -623,7 +646,7 @@
       <button class="btn-primary" onclick="goToScreen(4)">Ek Aakhri Sawal... 💍</button>
     </div>
 
-    <!-- SCREEN 4: SHADI KA PROPOSAL -->
+    <!-- SCREEN 4: SHADI KA PROPOSAL (WITH LALACH BRIBES!) -->
     <div class="screen" id="screen4">
       <div style="font-size: 52px; margin-bottom: 8px; animation: pulse 1.6s infinite;">💍</div>
       <h1 class="title-script">Haifa Zareen...</h1>
@@ -638,9 +661,12 @@
       <h2 style="font-size: 1.25rem; color: #800f2f; margin-bottom: 8px;">
         Kya Tum Mujhse Shadi Karogi? ❤️
       </h2>
-      <p class="subtitle" style="margin-bottom: 10px;">
+      <p class="subtitle" style="margin-bottom: 8px;">
         Meri pyari Hathi, main tumhari har baat manunga aur zindagi bhar tumhara bohot achhe se khayal rakhunga.
       </p>
+
+      <!-- Lalach Message Box -->
+      <div class="lalach-box" id="lalachBox"></div>
 
       <div class="proposal-btns">
         <button class="btn-primary" id="yesBtn" onclick="acceptProposal()">Qubool Hai / Yes! ❤️💍</button>
@@ -851,46 +877,66 @@
       renderPhoto();
     }
 
-    // ====== 6. RUNAWAY "NO" BUTTON ======
+    // ====== 6. GUSSA BUTTON -> LALACH & MANANA LOGIC ======
     const noBtn = document.getElementById('noBtn');
     const yesBtn = document.getElementById('yesBtn');
-    const funnyReplies = [
-      "Hathi maan jao 🥺",
-      "Pakka Namaz padhunga 🤲",
-      "Chicken Fry khilaunga 🍗",
-      "Chaat & Fara party! 😋",
-      "Gussa thook do jaan ❤️",
-      "Ab toh Yes bol do! 💍"
+    const lalachBox = document.getElementById('lalachBox');
+
+    const bribes = [
+      {
+        msg: "🍗 Arey meri pyari Hathi! Garma-garam <strong>Chicken Fry</strong> khilaunga apne haathon se, ab maan jao na 🥺",
+        btn: "Nahi, aur manao 😤"
+      },
+      {
+        msg: "😋 Chalo Chicken Fry ke saath <strong>Chatpati Chaat, Pakaudi aur Fara</strong> ki full party pakki! Ab toh hass do 💖",
+        btn: "Itne se nahi manungi 😒"
+      },
+      {
+        msg: "👗 Achha baba, tumhari pasand ke sabse pyare <strong>naye Kapde aur Shopping</strong> bhi karaunga! Pakka promise ✨",
+        btn: "Aur kya doge? 🤔"
+      },
+      {
+        msg: "🤲 Sabse bada waada: Roz <strong>Namaz pabandi se padhunga</strong> aur tumhari har baat manunga jaan! Ab gussa thook do ❤️",
+        btn: "Sach mein? 🥺"
+      },
+      {
+        msg: "💍 Shopping + Chicken Fry + Chaat + Fara + Zindagi Bhar Ka Pyaar... ab toh meri rani ban jao! Koi bahana nahi chalega 😘",
+        btn: "Chalo Maan Gayi! Yes ❤️"
+      }
     ];
-    let noCount = 0;
-    let yesScale = 1;
 
-    function dodgeNo(e) {
-      if (e) e.preventDefault();
-      noBtn.style.position = 'fixed';
-      const pad = 24;
-      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
-      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+    let gussaCount = 0;
 
-      const x = Math.floor(Math.random() * (maxX - pad)) + pad;
-      const y = Math.floor(Math.random() * (maxY - pad)) + pad;
+    noBtn.addEventListener('click', function() {
+      if (gussaCount >= bribes.length) {
+        acceptProposal();
+        return;
+      }
 
-      noBtn.style.left = x + 'px';
-      noBtn.style.top = y + 'px';
-      noBtn.innerText = funnyReplies[noCount % funnyReplies.length];
-      noCount++;
+      const current = bribes[gussaCount];
+      lalachBox.style.display = 'none';
+      void lalachBox.offsetWidth;
+      lalachBox.innerHTML = current.msg;
+      lalachBox.style.display = 'block';
 
-      yesScale = Math.min(1.25, yesScale + 0.05);
-      yesBtn.style.transform = `scale(${yesScale})`;
-    }
+      noBtn.innerText = current.btn;
+      gussaCount++;
 
-    noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
-    noBtn.addEventListener('mouseover', dodgeNo);
-    noBtn.addEventListener('click', dodgeNo);
+      const newFont = Math.min(1.22, 1 + gussaCount * 0.045);
+      const newPad = Math.min(19, 13 + gussaCount * 1.2);
+      yesBtn.style.fontSize = newFont + 'rem';
+      yesBtn.style.padding = newPad + 'px 24px';
+
+      if (gussaCount === bribes.length) {
+        noBtn.style.background = 'linear-gradient(135deg, #ff4d6d, #c9184a)';
+        noBtn.style.color = '#fff';
+        noBtn.style.fontWeight = '600';
+        noBtn.style.boxShadow = '0 6px 16px rgba(201, 24, 74, 0.3)';
+      }
+    });
 
     // ====== 7. PROPOSAL ACCEPT + CONFETTI ======
     function acceptProposal() {
-      noBtn.style.display = 'none';
       goToScreen(5);
       startConfetti();
     }
