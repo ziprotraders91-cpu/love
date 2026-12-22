@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sirf Haifa Zareen Ke Liye ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg-grad: linear-gradient(160deg, #2b0918 0%, #590d22 45%, #800f2f 100%);
+      --card-bg: rgba(255, 245, 248, 0.95);
+      --primary: #a4133c;
+      --accent: #ff4d6d;
+      --gold: #d4af37;
+      --text-dark: #2b0918;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-grad);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      color: var(--text-dark);
+      touch-action: manipulation;
+    }
+
+    /* Floating Hearts & Roses Background */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.55;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      100% { transform: translateY(-110dvh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Music Floating Pill */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 60;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
+    .music-pill.visible {
+      display: flex;
+    }
+
+    .music-bars {
+      display: inline-flex;
+      gap: 2px;
+      height: 12px;
+      align-items: flex-end;
+    }
+
+    .music-bars span {
+      width: 3px;
+      background: #ffd166;
+      border-radius: 2px;
+      animation: equalize 0.8s infinite ease-in-out alternate;
+    }
+
+    .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    .music-pill.paused .music-bars span {
+      animation: none;
+      height: 4px !important;
+    }
+
+    @keyframes equalize {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    /* Main Card */
+    .app-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(212, 175, 55, 0.45);
+      position: relative;
+      z-index: 10;
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .app-card::-webkit-scrollbar {
+      width: 4px;
+    }
+    .app-card::-webkit-scrollbar-thumb {
+      background: rgba(164, 19, 60, 0.3);
+      border-radius: 10px;
+    }
+
+    .screen {
+      display: none;
+      animation: slideUp 0.55s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: #5c2a3a;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* Urdu Nastaliq Styling */
+    .urdu-box {
+      background: linear-gradient(145deg, #fff0f3, #ffe5ec);
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 18px;
+      padding: 18px 14px;
+      margin: 14px 0 20px;
+      box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.08);
+    }
+
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      font-size: 1.15rem;
+      line-height: 2.35;
+      color: #4a0e22;
+      font-weight: 400;
+    }
+
+    .urdu-divider {
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 4px 0;
+    }
+
+    /* Screen 1: PIN Lock */
+    .lock-icon {
+      font-size: 46px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .pin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--primary);
+      transform: scale(1.15);
+      box-shadow: 0 0 10px rgba(164, 19, 60, 0.4);
+    }
+
+    .pin-dots.shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .pin-error {
+      color: #d90429;
+      font-size: 0.82rem;
+      min-height: 20px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 66px);
+      gap: 12px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .key-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(164, 19, 60, 0.25);
+      background: #fff;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(164, 19, 60, 0.1);
+      transition: transform 0.1s, background 0.15s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: #ffe5ec;
+    }
+
+    .key-btn.action {
+      font-size: 1rem;
+      background: #fff0f3;
+    }
+
+    /* Polaroid Photo Gallery */
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      border: 1px solid #f2dce2;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 240px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      color: var(--primary);
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .photo-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 0 6px;
+    }
+
+    .mini-btn {
+      background: #ffe5ec;
+      color: var(--primary);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .photo-counter {
+      font-size: 0.8rem;
+      color: #804859;
+      font-weight: 500;
+    }
+
+    /* Promise Cards */
+    .promise-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .promise-item {
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(164, 19, 60, 0.07);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .promise-item strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #c9184a, #ff4d6d);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 24, 74, 0.35);
+      transition: transform 0.2s;
+      font-family: 'Poppins', sans-serif;
+      width: 100%;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .proposal-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #b5179e, #ff4d6d);
+      border: 2px solid var(--gold);
+      z-index: 25;
+      transition: transform 0.25s ease;
+    }
+
+    #noBtn {
+      background: #edd8df;
+      color: #5c2a3a;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      z-index: 40;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Final Letter */
+    .letter-box {
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #421726;
+      margin: 14px 0;
+    }
+
+    .signature {
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-top: 10px;
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio: Put song.mp3 in same folder -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="music-pill" id="musicPill" onclick="toggleMusic()">
+    <div class="music-bars"><span></span><span></span><span></span></div>
+    <span id="musicText">Tum Dil Ki Dhadkan Mein...</span>
+  </div>
+
+  <div class="bg-particles" id="bgParticles"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="app-card">
+
+    <!-- SCREEN 1: SECRET BIRTHDAY LOCK -->
+    <div class="screen active" id="screen1">
+      <div class="lock-icon">🔐❤️</div>
+      <h1 class="title-script">Sirf Haifa Zareen Ke Liye</h1>
+      <p class="subtitle">
+        Meri pyari <strong>Hathi 🐘❤️</strong>, is dil ka password sirf tum jaanti ho!<br>
+        <small>(Hint: Hamara Same Birthday — <strong>DDMM</strong>)</small>
+      </p>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+
+      <div class="pin-error" id="pinError"></div>
+
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn action" onclick="clearPin()">C</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn action" onclick="backspacePin()">⌫</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: URDU SHAYARI & DIL KI BAAT -->
+    <div class="screen" id="screen2">
+      <div style="font-size: 40px; margin-bottom: 6px;">🌹</div>
+      <h1 class="title-script">Meri Pyari Haifa...</h1>
+      <p class="subtitle">
+        Mujhe pata hai abhi tum mujhse thoda gussa ho... par pehle mera ye paigham padh lo 💌
+      </p>
+
+      <div class="urdu-box">
+        <p class="urdu">
+          تمہاری مسکراہٹ پہ یہ دل فدا ہے<br>
+          تم ہی میری چاہت، تم ہی میری دعا ہے
+        </p>
+        <div class="urdu-divider">✦ ✦ ✦</div>
+        <p class="urdu">
+          تم روٹھتی ہو جب میری کوتاہیوں پر<br>
+          تمہارے اس غصے میں بھی پیار کی اک ادا ہے
+        </p>
+        <div class="urdu-divider">✦ ✦ ✦</div>
+        <p class="urdu">
+          وعدہ ہے اب سجدوں میں سر جھکایا کروں گا<br>
+          ہر نماز میں رب سے بس تمہیں مانگا کروں گا
+        </p>
+      </div>
+
+      <button class="btn-primary" onclick="goToScreen(3)">Aage Dekho, Hathi ➡️</button>
+    </div>
+
+    <!-- SCREEN 3: PHOTOS & SPECIAL PROMISES -->
+    <div class="screen" id="screen3">
+      <h1 class="title-script">Hamari Yaadein 📸</h1>
+
+      <div class="polaroid">
+        <div class="photo-frame">
+          <img id="galleryImg" src="photo1.jpg" alt="Hamari Photo" onerror="handleImgError(this)" />
+          <div class="photo-fallback" id="imgFallback">
+            <span style="font-size: 42px; margin-bottom: 8px;">💑</span>
+            <span>Farhan ❤️ Haifa</span>
+          </div>
+        </div>
+        <div class="photo-caption" id="photoCaption">Tumhari smile meri jaan hai ❤️</div>
+        <div class="photo-controls">
+          <button class="mini-btn" onclick="prevPhoto()">◀ Piche</button>
+          <span class="photo-counter" id="photoCounter">1 / 3</span>
+          <button class="mini-btn" onclick="nextPhoto()">Aage ▶</button>
+        </div>
+      </div>
+
+      <div class="promise-grid">
+        <div class="promise-item">
+          <strong>🥰 Sabse Pyaari & Caring</strong>
+          Tum sabse itne pyaar se hasti-bolti ho, sabka khayal rakhti ho... aur gussa karte waqt bhi bohot cute lagti ho!
+        </div>
+        <div class="promise-item">
+          <strong>🕌 Pakka Waada (No More Gussa!)</strong>
+          Haifa, ab gussa chhod do na... main dil se waada karta hoon ki ab se <strong>Namaz pabandi se padhunga</strong>. 🤲
+        </div>
+        <div class="promise-item">
+          <strong>🍗 Lifetime Spicy Treat Guarantee</strong>
+          Tumhare liye hamesha <strong>Chicken Fry, Chatpati Chaat, Pakaudi aur Fara</strong> ki party meri taraf se pakki! 😋
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goToScreen(4)">Ek Aakhri Sawal... 💍</button>
+    </div>
+
+    <!-- SCREEN 4: SHADI KA PROPOSAL -->
+    <div class="screen" id="screen4">
+      <div style="font-size: 54px; margin-bottom: 8px; animation: pulse 1.6s infinite;">💍</div>
+      <h1 class="title-script">Haifa Zareen...</h1>
+
+      <div class="urdu-box" style="margin: 12px 0 16px; padding: 14px;">
+        <p class="urdu">
+          ہاتھ تھام کر عمر بھر کا ساتھ نبھانا ہے<br>
+          تمہیں اپنی دنیا، اپنا گھر بنانا ہے
+        </p>
+      </div>
+
+      <h2 style="font-size: 1.25rem; color: #800f2f; margin-bottom: 8px;">
+        Kya Tum Mujhse Shadi Karogi? ❤️
+      </h2>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        Meri pyari Hathi, main tumhari har baat manunga aur zindagi bhar tumhara bohot achhe se khayal rakhunga.
+      </p>
+
+      <div class="proposal-btns">
+        <button class="btn-primary" id="yesBtn" onclick="acceptProposal()">Qubool Hai / Yes! ❤️💍</button>
+        <button id="noBtn">Abhi Gussa Hoon 😤</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: CELEBRATION & LOVE LETTER -->
+    <div class="screen" id="screen5">
+      <div style="font-size: 54px; margin-bottom: 6px;">🥳💖🌹</div>
+      <h1 class="title-script">Alhamdulillah! She Said Yes!</h1>
+
+      <div class="urdu-box" style="margin: 12px 0; padding: 14px;">
+        <p class="urdu">
+          میری ہر دعا آج قبول ہو گئی<br>
+          تم میری، اور زندگی خوبصورت ہو گئی
+        </p>
+      </div>
+
+      <div class="letter-box">
+        <strong>Meri Jaan Haifa (Meri Hathi 🐘❤️),</strong><br><br>
+        Thank you meri zindagi mein aane aur mujhe apna banane ke liye. Main hamesha tumhara haath thaam ke chalunga, tumhari har chhoti-badi khushi ka khayal rakhunga, aur kabhi tumhari aankhon mein aansu nahi aane dunga.<br><br>
+        Ab jaldi se ek cute si smile ke saath mujhe call karo ya iska screenshot bhejo! I love you forever! 😘
+        <div class="signature">— Tumhara Hamesha, Farhan Jawed ❤️</div>
+      </div>
+
+      <button class="btn-primary" onclick="startConfetti()">Celebrate Again 🎉</button>
+    </div>
+
+  </div>
+
+  <script>
+    // ====== 1. FLOATING PARTICLES ======
+    const bgParticles = document.getElementById('bgParticles');
+    const icons = ['❤️', '🌹', '✨', '💖', '💍', '🐘'];
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('div');
+      el.className = 'particle';
+      el.innerText = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      el.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      el.style.animationDelay = (Math.random() * 5) + 's';
+      bgParticles.appendChild(el);
+    }
+
+    // ====== 2. SECRET PIN LOCK (1508 = 15 August Same Birthday) ======
+    const SECRET_PIN = "1508";
+    let pinBuffer = "";
+    const dots = document.querySelectorAll('.pin-dot');
+    const pinDotsWrap = document.getElementById('pinDots');
+    const pinError = document.getElementById('pinError');
+
+    function updateDots() {
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('filled', idx < pinBuffer.length);
+      });
+    }
+
+    function pressKey(num) {
+      if (pinBuffer.length >= 4) return;
+      pinError.innerText = "";
+      pinBuffer += num;
+      updateDots();
+
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === SECRET_PIN) {
+          playMusic();
+          setTimeout(() => goToScreen(2), 250);
+        } else {
+          pinDotsWrap.classList.add('shake');
+          pinError.innerText = "Oho! Galat date Hathi 😜 (1508 daalo)";
+          setTimeout(() => {
+            pinDotsWrap.classList.remove('shake');
+            pinBuffer = "";
+            updateDots();
+          }, 600);
+        }
+      }
+    }
+
+    function backspacePin() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updateDots();
+    }
+
+    function clearPin() {
+      pinBuffer = "";
+      pinError.innerText = "";
+      updateDots();
+    }
+
+    // ====== 3. MUSIC PLAYER ======
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPill = document.getElementById('musicPill');
+    let isPlaying = false;
+
+    function playMusic() {
+      musicPill.classList.add('visible');
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicPill.classList.remove('paused');
+      }).catch(() => {
+        isPlaying = false;
+        musicPill.classList.add('paused');
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicPill.classList.add('paused');
+      } else {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicPill.classList.remove('paused');
+        }).catch(() => {});
+      }
+    }
+
+    // ====== 4. SCREEN NAVIGATION ======
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen' + num).classList.add('active');
+      document.querySelector('.app-card').scrollTop = 0;
+    }
+
+    // ====== 5. PHOTO GALLERY (3 Photos: photo1.jpg, photo2.jpg, photo3.jpg) ======
+    const photos = [
+      { src: "photo1.jpg", caption: "Tumhari smile meri jaan hai ❤️" },
+      { src: "photo2.jpg", caption: "Meri pyari Hathi & main 🐘💖" },
+      { src: "photo3.jpg", caption: "Hamesha saath rehna hai InshaAllah 🤲" }
+    ];
+    let currentPhoto = 0;
+
+    function renderPhoto() {
+      const img = document.getElementById('galleryImg');
+      const fallback = document.getElementById('imgFallback');
+      img.style.display = 'block';
+      fallback.style.display = 'none';
+      img.src = photos[currentPhoto].src;
+      document.getElementById('photoCaption').innerText = photos[currentPhoto].caption;
+      document.getElementById('photoCounter').innerText = `${currentPhoto + 1} / ${photos.length}`;
+    }
+
+    function handleImgError(img) {
+      img.style.display = 'none';
+      document.getElementById('imgFallback').style.display = 'flex';
+    }
+
+    function nextPhoto() {
+      currentPhoto = (currentPhoto + 1) % photos.length;
+      renderPhoto();
+    }
+
+    function prevPhoto() {
+      currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+      renderPhoto();
+    }
+
+    // ====== 6. RUNAWAY "NO" BUTTON ======
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const funnyReplies = [
+      "Hathi maan jao 🥺",
+      "Pakka Namaz padhunga 🤲",
+      "Chicken Fry khilaunga 🍗",
+      "Chaat & Fara party! 😋",
+      "Gussa thook do jaan ❤️",
+      "Ab toh Yes bol do! 💍"
+    ];
+    let noCount = 0;
+    let yesScale = 1;
+
+    function dodgeNo(e) {
+      if (e) e.preventDefault();
+      noBtn.style.position = 'fixed';
+      const pad = 24;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - noBtn.offsetHeight - pad);
+
+      const x = Math.floor(Math.random() * (maxX - pad)) + pad;
+      const y = Math.floor(Math.random() * (maxY - pad)) + pad;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.innerText = funnyReplies[noCount % funnyReplies.length];
+      noCount++;
+
+      yesScale = Math.min(1.25, yesScale + 0.05);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
+    noBtn.addEventListener('mouseover', dodgeNo);
+    noBtn.addEventListener('click', dodgeNo);
+
+    // ====== 7. PROPOSAL ACCEPT + CONFETTI ======
+    function acceptProposal() {
+      noBtn.style.display = 'none';
+      goToScreen(5);
+      startConfetti();
+    }
+
+    let confettiRunning = false;
+    function startConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#ff4d6d', '#ffd166', '#ffffff', '#ff8fa3', '#d4af37', '#c9184a'];
+      for (let i = 0; i < 160; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 4 + 2.5,
+          vx: Math.random() * 2 - 1,
+          rot: Math.random() * 360,
+          vr: Math.random() * 6 - 3
+        });
+      }
+
+      if (confettiRunning) return;
+      confettiRunning = true;
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vr;
+          if (p.y > canvas.height) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+  </script>
+</body>
+</html>
