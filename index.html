@@ -322,71 +322,103 @@
       background: #fff0f3;
     }
 
-    /* CUSTOM CODED VIDEO CARD */
+    /* GOLDEN DOT-MATRIX CODED VIDEO CARD */
     .coded-video-card {
-      background: #1b0b14;
+      background: #12090c;
       border-radius: 20px;
       padding: 12px;
       margin-bottom: 18px;
-      box-shadow: 0 12px 28px rgba(128, 15, 47, 0.28);
-      border: 2px solid #c77dff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      border: 2px solid #d4af37;
       position: relative;
       text-align: left;
+    }
+
+    .coded-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
     }
 
     .code-badge {
       display: inline-block;
       font-family: 'Courier New', monospace;
       font-size: 0.72rem;
-      color: #e0aaff;
-      background: rgba(199, 125, 255, 0.16);
-      border: 1px solid rgba(199, 125, 255, 0.4);
+      color: #ffd166;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       padding: 3px 10px;
       border-radius: 20px;
-      margin-bottom: 10px;
+    }
+
+    .mode-toggle-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #12090c;
+      background: #ffd166;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
     }
 
     .video-glow-wrap {
       width: 100%;
-      height: 340px;
+      height: 350px;
       border-radius: 14px;
       overflow: hidden;
-      background: linear-gradient(135deg, #2b0918, #4a154b);
-      border: 2px solid rgba(255, 77, 109, 0.6);
+      background: #12090c;
+      border: 1.5px solid rgba(255, 209, 102, 0.35);
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .video-glow-wrap video {
+    #dotCanvas {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
       display: block;
     }
 
-    .video-fallback {
+    /* Hidden background video feeding frames to Dot-Matrix Canvas */
+    #haifaVideo {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    /* When toggled to Normal Video mode */
+    .video-glow-wrap.normal-mode #dotCanvas {
       display: none;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      color: #ffd6e0;
-      padding: 20px;
-      font-size: 0.85rem;
+    }
+
+    .video-glow-wrap.normal-mode #haifaVideo {
+      position: static;
+      width: 100%;
+      height: 100%;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .typewriter-line {
       margin-top: 10px;
       font-family: 'Courier New', monospace;
-      font-size: 0.8rem;
-      color: #ffb3c6;
+      font-size: 0.78rem;
+      color: #ffe3a3;
       line-height: 1.45;
-      min-height: 36px;
+      min-height: 34px;
     }
 
     .cursor {
-      color: #ffd166;
+      color: #ff4d6d;
       font-weight: bold;
       animation: blink 0.8s infinite;
     }
@@ -682,19 +714,19 @@
       <button class="btn-primary" onclick="goToScreen(3)">Aage Dekho, Hathi ➡️</button>
     </div>
 
-    <!-- SCREEN 3: CODED VIDEO + PHOTOS & PROMISES -->
+    <!-- SCREEN 3: GOLDEN DOT-MATRIX VIDEO + PHOTOS & PROMISES -->
     <div class="screen" id="screen3">
-      <h1 class="title-script">Meri Favorite Hasi 💜</h1>
+      <h1 class="title-script">Meri Favorite Hasi ✨</h1>
 
-      <!-- CUSTOM CODED VIDEO CARD -->
+      <!-- GOLDEN DOT-MATRIX CODED VIDEO CARD -->
       <div class="coded-video-card">
-        <div class="code-badge">&lt;/&gt; coded_for_haifa.love</div>
-        <div class="video-glow-wrap">
-          <video id="haifaVideo" src="video.mp4" autoplay loop muted playsinline onerror="handleVideoError(this)" onclick="this.paused ? this.play() : null"></video>
-          <div class="video-fallback" id="videoFallback">
-            <span style="font-size: 36px; margin-bottom: 6px;">🎥💜</span>
-            <span>Haifa ki pyari smile ❤️</span>
-          </div>
+        <div class="coded-top-bar">
+          <div class="code-badge">&lt;/&gt; haifa_matrix.exe</div>
+          <button class="mode-toggle-btn" id="modeToggleBtn" onclick="toggleVideoMode()">🎥 Normal</button>
+        </div>
+        <div class="video-glow-wrap" id="videoGlowWrap" onclick="ensureVideoPlay()">
+          <canvas id="dotCanvas"></canvas>
+          <video id="haifaVideo" src="video.mp4" autoplay loop muted playsinline preload="auto"></video>
         </div>
         <div class="typewriter-line">
           <span id="typewriterText"></span><span class="cursor">|</span>
@@ -754,7 +786,6 @@
         Meri pyari Hathi, main tumhari har baat manunga aur zindagi bhar tumhara bohot achhe se khayal rakhunga.
       </p>
 
-      <!-- Lalach Message Box -->
       <div class="lalach-box" id="lalachBox"></div>
 
       <div class="proposal-btns">
@@ -805,7 +836,7 @@
       bgParticles.appendChild(el);
     }
 
-    // ====== 2. YOUTUBE PLAYER (Jaan Ban Gaye - Khuda Haafiz) ======
+    // ====== 2. YOUTUBE PLAYER ======
     let ytPlayer = null;
     let ytReady = false;
     let fallbackUsed = false;
@@ -823,9 +854,7 @@
           playlist: 'a6cJAFFQn_I'
         },
         events: {
-          onReady: function() {
-            ytReady = true;
-          },
+          onReady: function() { ytReady = true; },
           onStateChange: function(e) {
             const btn = document.getElementById('ytToggleBtn');
             const bar = document.getElementById('ytBar');
@@ -926,7 +955,108 @@
       updateDots();
     }
 
-    // ====== 4. SCREEN NAVIGATION + TYPEWRITER + VIDEO PLAY ======
+    // ====== 4. GOLDEN DOT-MATRIX VIDEO ENGINE ======
+    const dotCanvas = document.getElementById('dotCanvas');
+    const dotCtx = dotCanvas.getContext('2d');
+    const haifaVideo = document.getElementById('haifaVideo');
+
+    const STEP = 6;
+    const COLS = 56; // 56 * 6 = 336
+    const ROWS = 58; // 58 * 6 = 348
+    dotCanvas.width = COLS * STEP;
+    dotCanvas.height = ROWS * STEP;
+
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = COLS;
+    offCanvas.height = ROWS;
+    const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
+    let matrixRunning = false;
+    let normalMode = false;
+
+    function ensureVideoPlay() {
+      if (haifaVideo && haifaVideo.paused) {
+        haifaVideo.play().catch(() => {});
+      }
+    }
+
+    function toggleVideoMode() {
+      const wrap = document.getElementById('videoGlowWrap');
+      const btn = document.getElementById('modeToggleBtn');
+      normalMode = !normalMode;
+      wrap.classList.toggle('normal-mode', normalMode);
+      btn.innerText = normalMode ? '✨ Matrix' : '🎥 Normal';
+      ensureVideoPlay();
+    }
+
+    function renderDotMatrix(time) {
+      if (!matrixRunning) return;
+
+      if (!normalMode) {
+        dotCtx.fillStyle = '#12090c';
+        dotCtx.fillRect(0, 0, dotCanvas.width, dotCanvas.height);
+
+        const hasVideo = haifaVideo && haifaVideo.readyState >= 2 && haifaVideo.videoWidth > 0;
+
+        if (hasVideo) {
+          const vw = haifaVideo.videoWidth;
+          const vh = haifaVideo.videoHeight;
+          const targetRatio = COLS / ROWS;
+          const videoRatio = vw / vh;
+          let sx = 0, sy = 0, sw = vw, sh = vh;
+          if (videoRatio < targetRatio) {
+            sh = vw / targetRatio;
+            sy = (vh - sh) * 0.18;
+          } else {
+            sw = vh * targetRatio;
+            sx = (vw - sw) * 0.5;
+          }
+          offCtx.drawImage(haifaVideo, sx, sy, sw, sh, 0, 0, COLS, ROWS);
+          const data = offCtx.getImageData(0, 0, COLS, ROWS).data;
+
+          for (let y = 0; y < ROWS; y++) {
+            for (let x = 0; x < COLS; x++) {
+              const i = (y * COLS + x) * 4;
+              const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+              const v = Math.min(1, Math.max(0, (lum - 0.08) * 1.25));
+              const r = 0.55 + v * (STEP * 0.43);
+              const alpha = 0.14 + v * 0.86;
+
+              dotCtx.beginPath();
+              dotCtx.arc(x * STEP + STEP / 2, y * STEP + STEP / 2, r, 0, Math.PI * 2);
+              dotCtx.fillStyle = v > 0.72
+                ? `rgba(255, 242, 194, ${alpha})`
+                : `rgba(255, 196, 86, ${alpha})`;
+              dotCtx.fill();
+            }
+          }
+        } else {
+          // Fallback: Pulsing Golden LED Heart until video loads
+          const pulseScale = 1 + Math.sin(time * 0.004) * 0.08;
+          for (let y = 0; y < ROWS; y++) {
+            for (let x = 0; x < COLS; x++) {
+              const nx = ((x / COLS) * 2 - 1) * 1.25 / pulseScale;
+              const ny = -(((y / ROWS) * 2 - 1) * 1.35) / pulseScale + 0.1;
+              const eq = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * ny * ny * ny;
+              const inside = eq <= 0;
+              const v = inside ? (0.8 + Math.sin(time * 0.005 + x * 0.2) * 0.2) : 0.08;
+              const r = 0.6 + v * (STEP * 0.4);
+
+              dotCtx.beginPath();
+              dotCtx.arc(x * STEP + STEP / 2, y * STEP + STEP / 2, r, 0, Math.PI * 2);
+              dotCtx.fillStyle = inside
+                ? `rgba(255, 214, 102, ${v})`
+                : 'rgba(255, 196, 86, 0.15)';
+              dotCtx.fill();
+            }
+          }
+        }
+      }
+
+      requestAnimationFrame(renderDotMatrix);
+    }
+
+    // ====== 5. SCREEN NAVIGATION & TYPEWRITER ======
     let typeStarted = false;
     function startTypewriter() {
       if (typeStarted) return;
@@ -944,11 +1074,6 @@
       typeNext();
     }
 
-    function handleVideoError(vid) {
-      vid.style.display = 'none';
-      document.getElementById('videoFallback').style.display = 'flex';
-    }
-
     function goToScreen(num) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen' + num).classList.add('active');
@@ -956,12 +1081,17 @@
 
       if (num === 3) {
         startTypewriter();
-        const vid = document.getElementById('haifaVideo');
-        if (vid && vid.play) vid.play().catch(() => {});
+        ensureVideoPlay();
+        if (!matrixRunning) {
+          matrixRunning = true;
+          requestAnimationFrame(renderDotMatrix);
+        }
+      } else {
+        matrixRunning = false;
       }
     }
 
-    // ====== 5. PHOTO GALLERY (Exact GitHub Filenames) ======
+    // ====== 6. PHOTO GALLERY ======
     const photos = [
       { src: "IMG-20261207-WA0037.jpg", caption: "Meri pyari Haifa — nazar na lage ❤️" },
       { src: "IMG-20261207-WA0061.jpg", caption: "Meri Hathi — MashAllah sabse khoobsurat 🐘💖" },
@@ -994,7 +1124,7 @@
       renderPhoto();
     }
 
-    // ====== 6. GUSSA BUTTON -> LALACH & MANANA LOGIC ======
+    // ====== 7. GUSSA BUTTON -> LALACH & MANANA LOGIC ======
     const noBtn = document.getElementById('noBtn');
     const yesBtn = document.getElementById('yesBtn');
     const lalachBox = document.getElementById('lalachBox');
@@ -1052,7 +1182,7 @@
       }
     });
 
-    // ====== 7. PROPOSAL ACCEPT + CONFETTI ======
+    // ====== 8. PROPOSAL ACCEPT + CONFETTI ======
     function acceptProposal() {
       goToScreen(5);
       startConfetti();
