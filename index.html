@@ -50,6 +50,64 @@
       overflow: hidden;
     }
 
+    /* When Instagram/Mobile Browser blocks hidden autoplay, reveal clickable YT player cleanly */
+    .yt-hidden-wrap.yt-tap-prompt {
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 146px;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 200;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .yt-tap-modal {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 340px;
+      background: rgba(27, 11, 20, 0.96);
+      border: 2px solid #ffd166;
+      border-radius: 18px;
+      padding: 12px 12px 172px;
+      z-index: 190;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .yt-tap-modal.visible {
+      display: block;
+    }
+
+    .yt-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #ffd166;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .yt-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     /* Tiny Floating Music Icon */
     .music-fab {
       position: fixed;
@@ -791,9 +849,20 @@
 </head>
 <body>
 
+  <!-- Optional Local MP3 Audio (Auto-plays everywhere even in Instagram if song.mp3 is uploaded) -->
+  <audio id="localAudio" src="song.mp3" loop preload="none"></audio>
+
   <!-- Hidden Background YouTube Player -->
-  <div class="yt-hidden-wrap">
+  <div class="yt-hidden-wrap" id="ytHiddenWrap">
     <div id="ytPlayerBox"></div>
+  </div>
+
+  <!-- Instagram / Autoplay-Blocked Fallback Modal -->
+  <div class="yt-tap-modal" id="ytTapModal">
+    <div class="yt-modal-header">
+      <span>🎵 Gaana bajane ke liye video pe ▶️ dabao (ya ⋮ se Chrome mein kholo ❤️)</span>
+      <button class="yt-close-btn" onclick="dismissYtModal()">✖</button>
+    </div>
   </div>
 
   <!-- Tiny Music Toggle Button -->
@@ -1085,7 +1154,7 @@
       spawnSparkle(e.clientX, e.clientY, 3);
     });
 
-    // ====== 3. SOUND EFFECTS ENGINE (Web Audio API — Fireworks, Pop, Slap, Siren, Hathi) ======
+    // ====== 3. SOUND EFFECTS ENGINE (Web Audio API) ======
     let audioCtx = null;
     let noiseBuffer = null;
 
@@ -1253,12 +1322,25 @@
       } catch (e) {}
     }
 
-    // ====== 4. HIDDEN YOUTUBE PLAYER ======
+    // ====== 4. SMART MUSIC ENGINE (Local song.mp3 if uploaded + YouTube Instagram-Safe Fallback) ======
+    const localAudio = document.getElementById('localAudio');
+    let useLocalAudio = false;
+    fetch('song.mp3', { method: 'HEAD' })
+      .then((r) => { if (r.ok) useLocalAudio = true; })
+      .catch(() => {});
+
     let ytPlayer = null;
     let ytReady = false;
     let fallbackUsed = false;
     let userPausedMusic = false;
     let musicStarted = false;
+    let modalDismissed = false;
+
+    function dismissYtModal() {
+      modalDismissed = true;
+      document.getElementById('ytTapModal').classList.remove('visible');
+      document.getElementById('ytHiddenWrap').classList.remove('yt-tap-prompt');
+    }
 
     function onYouTubeIframeAPIReady() {
       ytPlayer = new YT.Player('ytPlayerBox', {
@@ -1278,6 +1360,9 @@
             const fab = document.getElementById('musicFab');
             if (e.data === YT.PlayerState.PLAYING) {
               fab.innerText = '🔊';
+              // Once playing (e.g. tapped inside Instagram), hide player cleanly behind card!
+              document.getElementById('ytTapModal').classList.remove('visible');
+              document.getElementById('ytHiddenWrap').classList.remove('yt-tap-prompt');
             } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
               fab.innerText = '🔇';
             }
@@ -1295,20 +1380,56 @@
     function startSong() {
       musicStarted = true;
       userPausedMusic = false;
-      document.getElementById('musicFab').classList.add('visible');
+      const fab = document.getElementById('musicFab');
+      fab.classList.add('visible');
+
+      if (useLocalAudio) {
+        localAudio.play().then(() => { fab.innerText = '🔊'; }).catch(() => {});
+        return;
+      }
+
       if (ytReady && ytPlayer && ytPlayer.playVideo) {
         ytPlayer.playVideo();
       }
+
+      // Check after 1.6s if browser (like Instagram Story WebView) blocked hidden autoplay
+      setTimeout(() => {
+        if (useLocalAudio || userPausedMusic || modalDismissed) return;
+        const playing = ytReady && ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING;
+        if (!playing) {
+          document.getElementById('ytHiddenWrap').classList.add('yt-tap-prompt');
+          document.getElementById('ytTapModal').classList.add('visible');
+        }
+      }, 1600);
     }
 
     function ensureMusicPlaying() {
-      if (!musicStarted || userPausedMusic || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+      if (!musicStarted || userPausedMusic) return;
+      if (useLocalAudio) {
+        if (localAudio.paused) localAudio.play().catch(() => {});
+        return;
+      }
+      if (!ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
       if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
         ytPlayer.playVideo();
       }
     }
 
     function toggleYtMusic() {
+      if (useLocalAudio) {
+        const fab = document.getElementById('musicFab');
+        if (localAudio.paused) {
+          userPausedMusic = false;
+          localAudio.play().catch(() => {});
+          fab.innerText = '🔊';
+        } else {
+          userPausedMusic = true;
+          localAudio.pause();
+          fab.innerText = '🔇';
+        }
+        return;
+      }
+
       if (!ytReady || !ytPlayer) return;
       const state = ytPlayer.getPlayerState();
       if (state === YT.PlayerState.PLAYING) {
@@ -1317,6 +1438,12 @@
       } else {
         userPausedMusic = false;
         ytPlayer.playVideo();
+        setTimeout(() => {
+          if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+            document.getElementById('ytHiddenWrap').classList.add('yt-tap-prompt');
+            document.getElementById('ytTapModal').classList.add('visible');
+          }
+        }, 700);
       }
     }
 
